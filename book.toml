@@ -1,0 +1,13 @@
+[book]
+title = "The Darm Language"
+authors = ["The Darm contributors"]
+language = "en"
+src = "docs/en"
+description = "Reference documentation for Darm, an embeddable language for games."
+
+[build]
+create-missing = false
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"

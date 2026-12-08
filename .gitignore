@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+
+# CMake builds
+build/
+build-*/
+cmake-build-*/
+CMakeUserPresets.json
+
+# IDE and editor files
+.vs/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Darm artifacts
+*.dbm
+*.meta
+*.dmap
+target/
+
+# Local action state
+.local_todo.md
