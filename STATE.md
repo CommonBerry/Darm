@@ -3,8 +3,8 @@
 **Version:** 1.0
 **Last updated:** 2026-12-08
 **Current phase:** F0 — Bootstrap & Infrastructure
-**Current action:** F0-A1 — Repository layout and CMake configuration
-**Last commit:** (none — initial state)
+**Current action:** F0-A4 — Test infrastructure and first passing test
+**Last commit:** F0-A1 commit (see Git history)
 
 ---
 
@@ -12,7 +12,7 @@
 
 | Action | Title | Completed At | Commit |
 |--------|-------|--------------|--------|
-| — | — | — | — |
+| F0-A1 | Repository layout and CMake configuration | 2026-12-08 | F0-A1 (this commit) |
 
 ---
 
@@ -57,24 +57,24 @@
 
 | Check | Status | Details |
 |-------|--------|---------|
-| CMake configure | Not run | — |
-| Compilation | Not run | — |
-| Format check | Not run | — |
-| Lint | Not run | — |
-| Unit tests | Not run | — |
-| CI pipeline | Not configured | — |
+| CMake configure | Passed | `default`, `release`, and `ci` presets |
+| Compilation | Passed | Debug and Release; `darm`, `darm_lib`, and `darm_test` built |
+| Format check | Not configured | F0-A2 |
+| Lint | Not configured | F0-A2 |
+| Unit tests | Not configured | CTest succeeds with zero tests until F0-A4 |
+| CI pipeline | Not configured | F0-A2 |
+| Sanitizer build | Environment unavailable | Configure passed; local GCC link requires missing `libasan.so.8.0.0` |
 
 ---
 
 ## 6. Next Action
 
-**F0-A1 — Repository layout and CMake configuration**
+**F0-A4 — Test infrastructure and first passing test**
 
-- Create directory structure: `src/`, `include/darm/`, `tests/`, `cmake/`, `examples/`, `benches/`
-- Write root `CMakeLists.txt` with targets: `darm` (CLI), `darm_lib` (compiler/VM), `darm_test` (test runner)
-- Write `CMakePresets.json` for `default`, `release`, `debug`, `ci`, and `windows-msvc` presets
-- Set C++20, strict warning flags, and optional supported sanitizers
-- Defer Catch2 to F0-A4 and install rules to F14-A3
+- Integrate a pinned Catch2 v3 release through FetchContent as a compiled, test-only dependency
+- Replace the temporary `darm_test` main with `Catch2::Catch2WithMain`
+- Add automatic CTest discovery and one passing smoke test
+- Verify `CTEST_OUTPUT_ON_FAILURE=1 cmake --build build --target test`
 
 ---
 
@@ -82,7 +82,7 @@
 
 - Remote: `origin` → `https://github.com/CommonBerry/Darm.git`
 - Current branch: `phase/F0-bootstrap`
-- Uncommitted changes: initial specification and governance baseline
+- Uncommitted changes: none after the F0-A1 commit
 
 ---
 

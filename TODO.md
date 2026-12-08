@@ -8,7 +8,7 @@ criteria, dependencies, touched areas. Micro-actions live in `.local_todo.md`.
 ## Phase 0 — Bootstrap & Infrastructure
 **Exit criterion:** Repo builds, formats, lints, runs CI; `darm` CLI skeleton exists.
 
-- [ ] **F0-A1** — Repository layout and CMake configuration
+- [x] **F0-A1** — Repository layout and CMake configuration
   - Acceptance: `cmake --preset=default` configures; `cmake --build build` compiles empty project; targets: `darm` (CLI), `darm_lib` (compiler/VM), `darm_test` (test runner)
   - Depends on: —
   - Areas: `CMakeLists.txt`, `CMakePresets.json`, `cmake/`, `src/`, `include/`, `tests/`, `.gitignore`
