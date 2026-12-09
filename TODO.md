@@ -13,7 +13,7 @@ criteria, dependencies, touched areas. Micro-actions live in `.local_todo.md`.
   - Depends on: —
   - Areas: `CMakeLists.txt`, `CMakePresets.json`, `cmake/`, `src/`, `include/`, `tests/`, `.gitignore`
 
-- [ ] **F0-A4** — Test infrastructure and first passing test
+- [x] **F0-A4** — Test infrastructure and first passing test
   - Acceptance: Catch2 v3 integrated as a pinned, compiled, test-only FetchContent dependency; `darm_test` runs; one trivial test passes; `CTEST_OUTPUT_ON_FAILURE=1 cmake --build build --target test` succeeds
   - Depends on: F0-A1
   - Areas: `tests/`, Catch2 FetchContent configuration

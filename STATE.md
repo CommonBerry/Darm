@@ -1,10 +1,10 @@
 # STATE.md — Darm Project State
 
 **Version:** 1.0
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 **Current phase:** F0 — Bootstrap & Infrastructure
-**Current action:** F0-A4 — Test infrastructure and first passing test
-**Last commit:** F0-A1 commit (see Git history)
+**Current action:** F0-A3 — CLI skeleton and command dispatch
+**Last commit:** F0-A4 commit (see Git history)
 
 ---
 
@@ -13,6 +13,7 @@
 | Action | Title | Completed At | Commit |
 |--------|-------|--------------|--------|
 | F0-A1 | Repository layout and CMake configuration | 2026-12-08 | F0-A1 (this commit) |
+| F0-A4 | Test infrastructure and first passing test | 2026-12-09 | F0-A4 (this commit) |
 
 ---
 
@@ -31,6 +32,7 @@
 | ADR-009 | License header | `// SPDX-License-Identifier: MIT` | Machine-readable, minimal |
 | ADR-010 | C++ standard/flags | C++20, `-Wall -Wextra -Werror -Wpedantic` | Strict, portable, modern |
 | ADR-011 | Formatter/linter | clang-format + clang-tidy (configs in repo) | Enforced style, catch bugs early |
+| ADR-012 | Catch2 pin | Catch2 v3.16.1 at commit `5010924c4d8e912e64fd64a11819eecacf572c06` | Test builds are reproducible and insulated from branch movement |
 
 ---
 
@@ -61,7 +63,7 @@
 | Compilation | Passed | Debug and Release; `darm`, `darm_lib`, and `darm_test` built |
 | Format check | Not configured | F0-A2 |
 | Lint | Not configured | F0-A2 |
-| Unit tests | Not configured | CTest succeeds with zero tests until F0-A4 |
+| Unit tests | Passed | CTest discovers and passes one Catch2 test on the default preset |
 | CI pipeline | Not configured | F0-A2 |
 | Sanitizer build | Environment unavailable | Configure passed; local GCC link requires missing `libasan.so.8.0.0` |
 
@@ -69,12 +71,12 @@
 
 ## 6. Next Action
 
-**F0-A4 — Test infrastructure and first passing test**
+**F0-A3 — CLI skeleton and command dispatch**
 
-- Integrate a pinned Catch2 v3 release through FetchContent as a compiled, test-only dependency
-- Replace the temporary `darm_test` main with `Catch2::Catch2WithMain`
-- Add automatic CTest discovery and one passing smoke test
-- Verify `CTEST_OUTPUT_ON_FAILURE=1 cmake --build build --target test`
+- Add `--version` and `--help` with the documented `darm 0.1.0` output and command list
+- Register stubs for every command documented in `docs/en/14-tooling.md`, plus `fix`
+- Dispatch known commands to stubs and reject unknown commands or flags as usage errors
+- Add unit and executable smoke tests for output, dispatch, and exit codes
 
 ---
 
@@ -82,7 +84,7 @@
 
 - Remote: `origin` → `https://github.com/CommonBerry/Darm.git`
 - Current branch: `phase/F0-bootstrap`
-- Uncommitted changes: none after the F0-A1 commit
+- Uncommitted changes: none after the F0-A4 commit
 
 ---
 
