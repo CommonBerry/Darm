@@ -18,7 +18,7 @@ criteria, dependencies, touched areas. Micro-actions live in `.local_todo.md`.
   - Depends on: F0-A1
   - Areas: `tests/`, Catch2 FetchContent configuration
 
-- [ ] **F0-A3** — CLI skeleton and command dispatch
+- [x] **F0-A3** — CLI skeleton and command dispatch
   - Acceptance: `darm --version` prints version; `darm --help` lists commands; `new`, `init`, `run`, `repl`, `build`, `check`, `test`, `fmt`, `doc`, `clean`, `add`, `remove`, `update`, `tree`, `vendor`, `publish`, `lsp`, `replay`, and `fix` dispatch to stubs returning "not implemented"
   - Depends on: F0-A1, F0-A4
   - Areas: `src/cli/`, `include/darm/cli/`, `tests/cli/`

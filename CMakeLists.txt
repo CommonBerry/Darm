@@ -17,6 +17,12 @@ include(CTest)
 include(cmake/DarmSanitizers.cmake)
 include(cmake/DarmWarnings.cmake)
 
+configure_file(
+    cmake/version.hpp.in
+    ${PROJECT_BINARY_DIR}/generated/darm/version.hpp
+    @ONLY
+)
+
 add_subdirectory(src)
 
 if(BUILD_TESTING)

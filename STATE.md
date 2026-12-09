@@ -3,8 +3,8 @@
 **Version:** 1.0
 **Last updated:** 2026-12-09
 **Current phase:** F0 — Bootstrap & Infrastructure
-**Current action:** F0-A3 — CLI skeleton and command dispatch
-**Last commit:** F0-A4 commit (see Git history)
+**Current action:** F0-A5 — License headers and project metadata
+**Last commit:** F0-A3 commit (see Git history)
 
 ---
 
@@ -14,6 +14,7 @@
 |--------|-------|--------------|--------|
 | F0-A1 | Repository layout and CMake configuration | 2026-12-08 | F0-A1 (this commit) |
 | F0-A4 | Test infrastructure and first passing test | 2026-12-09 | F0-A4 (this commit) |
+| F0-A3 | CLI skeleton and command dispatch | 2026-12-09 | F0-A3 (this commit) |
 
 ---
 
@@ -33,6 +34,7 @@
 | ADR-010 | C++ standard/flags | C++20, `-Wall -Wextra -Werror -Wpedantic` | Strict, portable, modern |
 | ADR-011 | Formatter/linter | clang-format + clang-tidy (configs in repo) | Enforced style, catch bugs early |
 | ADR-012 | Catch2 pin | Catch2 v3.16.1 at commit `5010924c4d8e912e64fd64a11819eecacf572c06` | Test builds are reproducible and insulated from branch movement |
+| ADR-013 | CLI skeleton exit behavior | No arguments prints help (0); known stubs fail (1); unknown commands/options are usage errors (2) | Matches the documented exit-code taxonomy while the commands remain unimplemented |
 
 ---
 
@@ -63,7 +65,7 @@
 | Compilation | Passed | Debug and Release; `darm`, `darm_lib`, and `darm_test` built |
 | Format check | Not configured | F0-A2 |
 | Lint | Not configured | F0-A2 |
-| Unit tests | Passed | CTest discovers and passes one Catch2 test on the default preset |
+| Unit tests | Passed | CTest discovers and passes 11 tests on the default preset |
 | CI pipeline | Not configured | F0-A2 |
 | Sanitizer build | Environment unavailable | Configure passed; local GCC link requires missing `libasan.so.8.0.0` |
 
@@ -71,12 +73,12 @@
 
 ## 6. Next Action
 
-**F0-A3 — CLI skeleton and command dispatch**
+**F0-A5 — License headers and project metadata**
 
-- Add `--version` and `--help` with the documented `darm 0.1.0` output and command list
-- Register stubs for every command documented in `docs/en/14-tooling.md`, plus `fix`
-- Dispatch known commands to stubs and reject unknown commands or flags as usage errors
-- Add unit and executable smoke tests for output, dispatch, and exit codes
+- Add the MIT `LICENSE` file for The Darm contributors
+- Add a `README.md` describing the design-preview status, requirements, build commands, and current CLI scope
+- Audit SPDX headers across all source and build files
+- Keep documentation aligned with the features actually implemented
 
 ---
 
@@ -84,7 +86,7 @@
 
 - Remote: `origin` → `https://github.com/CommonBerry/Darm.git`
 - Current branch: `phase/F0-bootstrap`
-- Uncommitted changes: none after the F0-A4 commit
+- Uncommitted changes: none after the F0-A3 commit
 
 ---
 
