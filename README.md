@@ -63,6 +63,20 @@ On Windows, the executable uses the `.exe` extension.
 To configure without tests, add `-DBUILD_TESTING=OFF` to the configure
 command.
 
+## Development checks
+
+Install `clang-format` and `clang-tidy`, then run:
+
+```console
+cmake --build build --target format-check
+cmake --build build --target lint
+ctest --test-dir build --output-on-failure
+```
+
+Use `cmake --build build --target format` to apply clang-format to project
+C++ sources. Fetched dependencies and generated files are excluded from these
+checks.
+
 ## CLI skeleton
 
 ```console

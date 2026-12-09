@@ -28,7 +28,7 @@ criteria, dependencies, touched areas. Micro-actions live in `.local_todo.md`.
   - Depends on: F0-A1
   - Areas: All source files, `LICENSE`, `README.md`
 
-- [ ] **F0-A2** — Formatting, linting, and CI pipeline
+- [x] **F0-A2** — Formatting, linting, and CI pipeline
   - Acceptance: GNU-based `clang-format` config committed; `clang-tidy` config committed; GitHub Actions workflow runs on push/PR: configure → build → format-check → lint → test; all green on Linux/macOS/Windows
   - Depends on: F0-A1, F0-A3, F0-A4, F0-A5
   - Areas: `.clang-format`, `.clang-tidy`, `.github/workflows/ci.yml`

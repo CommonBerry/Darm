@@ -5,16 +5,17 @@
 
 #include <string_view>
 
-namespace {
+namespace
+{
 template <typename T>
-concept Addable = requires(T left, T right) { left + right; };
+concept Addable = requires (T left, T right) { left + right; };
 } // namespace
 
-TEST_CASE("The test infrastructure is available", "[bootstrap]")
+TEST_CASE ("The test infrastructure is available", "[bootstrap]")
 {
-    STATIC_REQUIRE(CATCH_VERSION_MAJOR == 3);
-    STATIC_REQUIRE(Addable<int>);
+  STATIC_REQUIRE (CATCH_VERSION_MAJOR == 3);
+  STATIC_REQUIRE (Addable<int>);
 
-    constexpr std::string_view project_name{"Darm"};
-    REQUIRE(project_name.size() == 4);
+  constexpr std::string_view project_name{ "Darm" };
+  REQUIRE (project_name.size () == 4);
 }

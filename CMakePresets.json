@@ -46,10 +46,7 @@
       "displayName": "Release (Visual Studio 2022)",
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/build-windows-msvc",
-      "architecture": "x64",
-      "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "OFF"
-      }
+      "architecture": "x64"
     }
   ],
   "buildPresets": [

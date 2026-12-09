@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+
+Checks: >
+  clang-analyzer-*,
+  bugprone-*,
+  concurrency-*,
+  performance-*,
+  portability-*,
+  -bugprone-easily-swappable-parameters
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/(include|src)/.*'
+ExcludeHeaderFilterRegex: '.*/_deps/.*'
+FormatStyle: file

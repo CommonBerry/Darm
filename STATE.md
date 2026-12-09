@@ -2,9 +2,9 @@
 
 **Version:** 1.0
 **Last updated:** 2026-12-09
-**Current phase:** F0 — Bootstrap & Infrastructure
-**Current action:** F0-A2 — Formatting, linting, and CI pipeline
-**Last commit:** F0-A5 commit (see Git history)
+**Current phase:** F0 — Bootstrap & Infrastructure (complete)
+**Current action:** F1-A1 — Token types and basic lexer driver
+**Last commit:** F0-A2 commit (see Git history)
 
 ---
 
@@ -16,6 +16,7 @@
 | F0-A4 | Test infrastructure and first passing test | 2026-12-09 | F0-A4 (this commit) |
 | F0-A3 | CLI skeleton and command dispatch | 2026-12-09 | F0-A3 (this commit) |
 | F0-A5 | License headers and project metadata | 2026-12-09 | F0-A5 (this commit) |
+| F0-A2 | Formatting, linting, and CI pipeline | 2026-12-09 | F0-A2 (this commit) |
 
 ---
 
@@ -36,6 +37,7 @@
 | ADR-011 | Formatter/linter | clang-format + clang-tidy (configs in repo) | Enforced style, catch bugs early |
 | ADR-012 | Catch2 pin | Catch2 v3.16.1 at commit `5010924c4d8e912e64fd64a11819eecacf572c06` | Test builds are reproducible and insulated from branch movement |
 | ADR-013 | CLI skeleton exit behavior | No arguments prints help (0); known stubs fail (1); unknown commands/options are usage errors (2) | Matches the documented exit-code taxonomy while the commands remain unimplemented |
+| ADR-014 | CI quality scope | Format/lint on Linux; build/test matrix for Linux GCC/Clang, macOS Clang, and Windows MSVC; sanitizers on Linux | Keeps platform coverage broad without requiring identical LLVM installations on every runner |
 
 ---
 
@@ -64,23 +66,22 @@
 |-------|--------|---------|
 | CMake configure | Passed | `default`, `release`, and `ci` presets |
 | Compilation | Passed | Debug and Release; `darm`, `darm_lib`, and `darm_test` built |
-| Format check | Not configured | F0-A2 |
-| Lint | Not configured | F0-A2 |
-| Unit tests | Passed | CTest discovers and passes 11 tests on the default preset |
-| CI pipeline | Not configured | F0-A2 |
-| Sanitizer build | Environment unavailable | Configure passed; local GCC link requires missing `libasan.so.8.0.0` |
+| Format check | Passed | GNU-based clang-format; `format-check` target passes |
+| Lint | Passed | clang-tidy project checks pass; fetched dependencies excluded |
+| Unit tests | Passed | CTest discovers and passes 11 tests in Debug and Release |
+| CI pipeline | Configured | Linux quality, four-platform build/test matrix, and Linux sanitizers |
+| Sanitizer build | Environment unavailable | Configure passed; local GCC link requires missing `libasan.so.8.0.0`; CI runner provides the runtime |
 
 ---
 
 ## 6. Next Action
 
-**F0-A2 — Formatting, linting, and CI pipeline**
+**F1-A1 — Token types and basic lexer driver**
 
-- Add a GNU-based `.clang-format` configuration and local format targets
-- Add a conservative `.clang-tidy` configuration and local lint target
-- Add a GitHub Actions matrix for Linux GCC/Clang, macOS Clang, and Windows MSVC
-- Validate configure, build, format-check, lint, and test in CI
-- Push `phase/F0-bootstrap` after the complete phase is green
+- Consult `docs/en/02-lexical-structure.md` and Appendix A before implementation
+- Define token classes and source-location representation
+- Add the lexer driver that reads UTF-8 input, normalizes line endings, and emits tokens
+- Add spec-derived lexer tests and fixtures under `tests/fixtures/lexer/`
 
 ---
 
@@ -88,7 +89,7 @@
 
 - Remote: `origin` → `https://github.com/CommonBerry/Darm.git`
 - Current branch: `phase/F0-bootstrap`
-- Uncommitted changes: none after the F0-A5 commit
+- Uncommitted changes: none after the F0-A2 commit
 
 ---
 
