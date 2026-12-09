@@ -2,9 +2,9 @@
 
 **Version:** 1.0
 **Last updated:** 2026-12-09
-**Current phase:** F0 — Bootstrap & Infrastructure (complete)
-**Current action:** F1-A1 — Token types and basic lexer driver
-**Last commit:** F0-A2 commit (see Git history)
+**Current phase:** F0 — Bootstrap & Infrastructure (remote verification pending)
+**Current action:** F0-A2 — Formatting, linting, and CI pipeline
+**Last commit:** F0-A2 CI stabilization fix (see Git history)
 
 ---
 
@@ -38,6 +38,7 @@
 | ADR-012 | Catch2 pin | Catch2 v3.16.1 at commit `5010924c4d8e912e64fd64a11819eecacf572c06` | Test builds are reproducible and insulated from branch movement |
 | ADR-013 | CLI skeleton exit behavior | No arguments prints help (0); known stubs fail (1); unknown commands/options are usage errors (2) | Matches the documented exit-code taxonomy while the commands remain unimplemented |
 | ADR-014 | CI quality scope | Format/lint on Linux; build/test matrix for Linux GCC/Clang, macOS Clang, and Windows MSVC; sanitizers on Linux | Keeps platform coverage broad without requiring identical LLVM installations on every runner |
+| ADR-015 | Formatting reproducibility | GNU base with explicit `SpaceAfterTemplateKeyword` and `SpaceBeforeParens` settings | Prevents clang-format 18/23 default drift from producing different output |
 
 ---
 
@@ -69,7 +70,7 @@
 | Format check | Passed | GNU-based clang-format; `format-check` target passes |
 | Lint | Passed | clang-tidy project checks pass; fetched dependencies excluded |
 | Unit tests | Passed | CTest discovers and passes 11 tests in Debug and Release |
-| CI pipeline | Configured | Linux quality, four-platform build/test matrix, and Linux sanitizers |
+| CI pipeline | Remote verification pending | Linux quality, four-platform build/test matrix, and Linux sanitizers; first run identified clang-format version drift |
 | Sanitizer build | Environment unavailable | Configure passed; local GCC link requires missing `libasan.so.8.0.0`; CI runner provides the runtime |
 
 ---
