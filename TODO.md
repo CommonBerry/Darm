@@ -23,7 +23,7 @@ criteria, dependencies, touched areas. Micro-actions live in `.local_todo.md`.
   - Depends on: F0-A1, F0-A4
   - Areas: `src/cli/`, `include/darm/cli/`, `tests/cli/`
 
-- [ ] **F0-A5** — License headers and project metadata
+- [x] **F0-A5** — License headers and project metadata
   - Acceptance: All source files have `// SPDX-License-Identifier: MIT`; `LICENSE` file present; `README.md` with project description
   - Depends on: F0-A1
   - Areas: All source files, `LICENSE`, `README.md`

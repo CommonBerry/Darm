@@ -3,8 +3,8 @@
 **Version:** 1.0
 **Last updated:** 2026-12-09
 **Current phase:** F0 — Bootstrap & Infrastructure
-**Current action:** F0-A5 — License headers and project metadata
-**Last commit:** F0-A3 commit (see Git history)
+**Current action:** F0-A2 — Formatting, linting, and CI pipeline
+**Last commit:** F0-A5 commit (see Git history)
 
 ---
 
@@ -15,6 +15,7 @@
 | F0-A1 | Repository layout and CMake configuration | 2026-12-08 | F0-A1 (this commit) |
 | F0-A4 | Test infrastructure and first passing test | 2026-12-09 | F0-A4 (this commit) |
 | F0-A3 | CLI skeleton and command dispatch | 2026-12-09 | F0-A3 (this commit) |
+| F0-A5 | License headers and project metadata | 2026-12-09 | F0-A5 (this commit) |
 
 ---
 
@@ -73,12 +74,13 @@
 
 ## 6. Next Action
 
-**F0-A5 — License headers and project metadata**
+**F0-A2 — Formatting, linting, and CI pipeline**
 
-- Add the MIT `LICENSE` file for The Darm contributors
-- Add a `README.md` describing the design-preview status, requirements, build commands, and current CLI scope
-- Audit SPDX headers across all source and build files
-- Keep documentation aligned with the features actually implemented
+- Add a GNU-based `.clang-format` configuration and local format targets
+- Add a conservative `.clang-tidy` configuration and local lint target
+- Add a GitHub Actions matrix for Linux GCC/Clang, macOS Clang, and Windows MSVC
+- Validate configure, build, format-check, lint, and test in CI
+- Push `phase/F0-bootstrap` after the complete phase is green
 
 ---
 
@@ -86,7 +88,7 @@
 
 - Remote: `origin` → `https://github.com/CommonBerry/Darm.git`
 - Current branch: `phase/F0-bootstrap`
-- Uncommitted changes: none after the F0-A3 commit
+- Uncommitted changes: none after the F0-A5 commit
 
 ---
 
