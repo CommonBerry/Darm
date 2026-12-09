@@ -65,7 +65,7 @@ command.
 
 ## Development checks
 
-Install `clang-format` and `clang-tidy`, then run:
+Install LLVM 23.x `clang-format` and `clang-tidy`, then run:
 
 ```console
 cmake --build build --target format-check
@@ -75,7 +75,8 @@ ctest --test-dir build --output-on-failure
 
 Use `cmake --build build --target format` to apply clang-format to project
 C++ sources. Fetched dependencies and generated files are excluded from these
-checks.
+checks. CI pins `clang-format` 23.1.5 and `clang-tidy` 23.1.6 so formatting
+and lint results remain reproducible.
 
 ## CLI skeleton
 

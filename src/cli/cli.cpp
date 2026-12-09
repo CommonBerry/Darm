@@ -43,51 +43,51 @@ constexpr std::array<Command, 19> commands{ {
 } };
 
 void
-print_help(std::ostream &output)
+print_help (std::ostream &output)
 {
   output << "Usage: darm <command> [options] [arguments]\n\n"
          << "Commands:\n";
 
   for (const auto &command : commands)
     {
-      output << "  " << std::left << std::setw(10) << command.name
+      output << "  " << std::left << std::setw (10) << command.name
              << command.description << '\n';
     }
 }
 
 void
-print_usage_error(std::ostream &error, std::string_view message)
+print_usage_error (std::ostream &error, std::string_view message)
 {
   error << "darm: " << message << '\n' << "Try 'darm --help' for usage.\n";
 }
 
 const Command *
-find_command(std::string_view name)
+find_command (std::string_view name)
 {
-  const auto command = std::find_if(commands.begin(), commands.end(),
-                                    [name](const Command &candidate)
-                                      { return candidate.name == name; });
-  return command != commands.end() ? &*command : nullptr;
+  const auto command = std::find_if (commands.begin (), commands.end (),
+                                     [name] (const Command &candidate)
+                                       { return candidate.name == name; });
+  return command != commands.end () ? &*command : nullptr;
 }
 } // namespace
 
 ExitCode
-dispatch(std::span<const std::string_view> arguments, std::ostream &output,
-         std::ostream &error)
+dispatch (std::span<const std::string_view> arguments, std::ostream &output,
+          std::ostream &error)
 {
-  if (arguments.empty())
+  if (arguments.empty ())
     {
-      print_help(output);
+      print_help (output);
       return ExitCode::success;
     }
 
-  const auto &first = arguments.front();
+  const auto &first = arguments.front ();
   if (first == "--version")
     {
-      if (arguments.size() != 1)
+      if (arguments.size () != 1)
         {
-          print_usage_error(error,
-                            "option '--version' does not accept arguments");
+          print_usage_error (error,
+                             "option '--version' does not accept arguments");
           return ExitCode::usage_error;
         }
 
@@ -97,26 +97,28 @@ dispatch(std::span<const std::string_view> arguments, std::ostream &output,
 
   if (first == "--help")
     {
-      if (arguments.size() != 1)
+      if (arguments.size () != 1)
         {
-          print_usage_error(error,
-                            "option '--help' does not accept arguments");
+          print_usage_error (error,
+                             "option '--help' does not accept arguments");
           return ExitCode::usage_error;
         }
 
-      print_help(output);
+      print_help (output);
       return ExitCode::success;
     }
 
-  if (first.starts_with('-'))
+  if (first.starts_with ('-'))
     {
-      print_usage_error(error, "unknown option '" + std::string(first) + "'");
+      print_usage_error (error,
+                         "unknown option '" + std::string (first) + "'");
       return ExitCode::usage_error;
     }
 
-  if (find_command(first) == nullptr)
+  if (find_command (first) == nullptr)
     {
-      print_usage_error(error, "unknown command '" + std::string(first) + "'");
+      print_usage_error (error,
+                         "unknown command '" + std::string (first) + "'");
       return ExitCode::usage_error;
     }
 

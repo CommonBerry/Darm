@@ -38,7 +38,7 @@
 | ADR-012 | Catch2 pin | Catch2 v3.16.1 at commit `5010924c4d8e912e64fd64a11819eecacf572c06` | Test builds are reproducible and insulated from branch movement |
 | ADR-013 | CLI skeleton exit behavior | No arguments prints help (0); known stubs fail (1); unknown commands/options are usage errors (2) | Matches the documented exit-code taxonomy while the commands remain unimplemented |
 | ADR-014 | CI quality scope | Format/lint on Linux; build/test matrix for Linux GCC/Clang, macOS Clang, and Windows MSVC; sanitizers on Linux | Keeps platform coverage broad without requiring identical LLVM installations on every runner |
-| ADR-015 | Formatting reproducibility | GNU base with explicit `SpaceAfterTemplateKeyword` and `SpaceBeforeParens` settings | Prevents clang-format 18/23 default drift from producing different output |
+| ADR-015 | Formatting reproducibility | Pure GNU base style with clang-format 23.1.5 and clang-tidy 23.1.6 pinned in CI | Prevents LLVM version drift from changing formatter output or lint semantics |
 
 ---
 
